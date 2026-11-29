@@ -1,0 +1,27 @@
+# Font
+font-family = FiraMono Nerd Font
+font-size = 9
+
+# Colors
+theme = Ayu Mirage
+
+# Window
+background-opacity = 1.0
+confirm-close-surface = false
+# herdr provides tabs; hide noctty's tab strip
+window-show-tab-bar = never
+
+# Keybinds: drop every noctty default (F11 fullscreen, alt+1..9 tabs,
+# alt+arrow splits, ctrl+tab, ctrl+f6, ...) so keys reach WSL, herdr
+# and Neovim like they do in Ghostty on Linux. Re-add only the essentials.
+# `clear` must come before the other keybind lines.
+keybind = clear
+keybind = ctrl+shift+c=copy_to_clipboard:mixed
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = shift+insert=paste_from_clipboard
+keybind = ctrl+==increase_font_size:1
+keybind = ctrl+-=decrease_font_size:1
+keybind = ctrl+0=reset_font_size
+keybind = ctrl+shift+,=reload_config
+keybind = ctrl+shift+p=toggle_command_palette
+keybind = alt+enter=toggle_fullscreen
