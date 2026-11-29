@@ -10,6 +10,14 @@ if vim.env.HC_TERMINAL_ID then
   vim.env.SNACKS_SSH = "true" -- force direct (t=d) image transfers
 end
 
+-- herdr (TUI) panes run libghostty-vt with Kitty graphics on and accept
+-- file (t=f) transfers. Its XTVERSION reply is "libghostty", which Snacks
+-- matches, but setting this skips the up-to-1.5 s probe and the "unknown
+-- terminal" result if the reply is late.
+if vim.env.HERDR_PANE_ID then
+  vim.env.SNACKS_GHOSTTY = "true"
+end
+
 local snacks = require("snacks")
 snacks.setup({
   terminal = {
@@ -52,7 +60,7 @@ snacks.setup({
     end,
   },
   image = {
-    enabled = isNotWSL,
+    enabled = true,
     doc = {
       enabled = true,
       inline = false,
