@@ -187,6 +187,19 @@ in
       cp "${myPkgs.opencode-model-router}/package.json" "$PLUGIN_DIR/package.json"
       ln -sf "${config.home.homeDirectory}/dotfiles/opencode/opencode-model-router-tiers.json" "$PLUGIN_DIR/tiers.json"
     '';
+
+    # noctty (Windows Ghostty fork) reads its config from NTFS and cannot
+    # follow a symlink into the WSL filesystem, so copy it instead of
+    # mkOutOfStoreSymlink. Edits made in noctty's Settings UI are overwritten
+    # on the next switch - change ghostty-wsl/ instead.
+    activation.noctty-config = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      NOCTTY_DIR="${winUser}/AppData/Local/noctty"
+      if [ -d "${winUser}" ]; then
+        run install -D -m 644 \
+          "${config.home.homeDirectory}/dotfiles/ghostty-wsl/AppData/Local/noctty/config.ghostty" \
+          "$NOCTTY_DIR/config.ghostty"
+      fi
+    '';
   };
 
   # Arch started this from its own ssh-agent.socket systemd preset; NixOS has no
