@@ -1012,10 +1012,6 @@ require("lazy").setup({
       { "folke/snacks.nvim" }, -- optional
     },
   },
-  {
-    "pearofducks/ansible-vim",
-    ft = { "yaml", "ansible", "ansible_hosts" },
-  },
   -- TODO: investigate if we still want this plugin
   {
     "olexsmir/gopher.nvim",
