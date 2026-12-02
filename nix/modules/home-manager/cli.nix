@@ -259,6 +259,7 @@ in
         [
           myPkgs.chainctl
           myPkgs.drawio-mcp-server
+          myPkgs.azure-pipelines-language-server
           myPkgs.javaLspScript
           myPkgs.network-doctor
           myPkgs.tcping

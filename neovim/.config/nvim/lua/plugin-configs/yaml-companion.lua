@@ -17,6 +17,14 @@ local cfg = require("yaml-companion").setup({
     cache_ttl = 86400, -- Cache expiration in seconds (default: 24h, 0 = never expire)
   },
 })
+-- Azure DevOps pipelines are owned by azure_pipelines_ls (lua/lsp/azure_pipelines.lua); yamlls
+-- would otherwise run the SchemaStore/kubernetes matchers on them and report false errors.
+local ap = require("lsp.azure_pipelines")
+cfg.root_dir = function(bufnr, on_dir)
+  if not ap.is_pipeline(bufnr) then
+    on_dir(vim.fs.root(bufnr, ".git") or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+  end
+end
 vim.lsp.config("yamlls", cfg)
 vim.lsp.enable("yamlls")
 

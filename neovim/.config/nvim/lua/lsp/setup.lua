@@ -114,6 +114,7 @@ local function enable_lsp_servers()
     "bicep",
     "ansiblels",
     "zls",
+    "azure_pipelines_ls",
     -- "yamlls",
   }
 
