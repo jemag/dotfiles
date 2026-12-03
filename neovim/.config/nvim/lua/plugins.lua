@@ -766,10 +766,9 @@ require("lazy").setup({
     },
   },
   {
-    "AckslD/nvim-FeMaco.lua",
-    config = function()
-      require("plugin-configs.femaco")
-    end,
+    "jmbuhr/otter.nvim",
+    lazy = true, -- loaded on demand by after/ftplugin/yaml.lua
+    opts = {},
   },
   {
     "b0o/schemastore.nvim",
