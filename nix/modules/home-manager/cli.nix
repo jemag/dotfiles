@@ -280,6 +280,7 @@ in
           dig
           doggo
           netcat-gnu
+          (lib.lowPrio cdxgen) # its $out/lib (whole source tree) collides with zig's lib/docs
           mtr
           traceroute
           nmap
