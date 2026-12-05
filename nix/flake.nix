@@ -31,6 +31,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    llama-cpp = {
+      # use `github:ggml-org/llama.cpp` to track master,
+      # or pin the release as below
+      url = "github:ggml-org/llama.cpp/v1.1.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zig-overlay = {
       url = "github:mitchellh/zig-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -81,6 +88,9 @@
         };
         desktop = lib.nixosSystem {
           inherit system;
+          specialArgs = {
+            llamaCppVulkan = inputs.llama-cpp.packages.${system}.vulkan;
+          };
           modules = [ ./hosts/desktop/configuration.nix ];
         };
         nixvm = lib.nixosSystem {

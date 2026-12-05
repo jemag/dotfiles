@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  llamaCppVulkan,
   ...
 }:
 
@@ -107,7 +108,7 @@
     rocmPackages.rocblas
     rocmPackages.rocm-smi
     rocmPackages.rocminfo
-    llama-cpp-vulkan
+    llamaCppVulkan
   ];
 
   # Fix for Dolphin lacking file associations
