@@ -44,7 +44,7 @@
     };
 
     zls = {
-      url = "github:zigtools/zls";
+      url = "github:zigtools/zls/0.17.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
