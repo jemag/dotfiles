@@ -87,6 +87,7 @@ in
       postgresql
       syft
       myPkgs.sbomqs
+      myPkgs.sbom-tools
       oras
       azure-storage-azcopy
       # azure-storage-azcopy
