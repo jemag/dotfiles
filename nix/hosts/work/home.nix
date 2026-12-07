@@ -86,6 +86,7 @@ in
       prometheus
       postgresql
       syft
+      myPkgs.sbomqs
       oras
       azure-storage-azcopy
       # azure-storage-azcopy
