@@ -299,6 +299,7 @@ in
           clang-tools # contains clangd
           duf
           dust
+          openssl
           entr
           eza
           fd
