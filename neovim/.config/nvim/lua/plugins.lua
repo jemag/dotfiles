@@ -786,7 +786,9 @@ require("lazy").setup({
   {
     "jmbuhr/otter.nvim",
     lazy = true, -- loaded on demand by after/ftplugin/yaml.lua
-    opts = {},
+    config = function()
+      require("plugin-configs.otter")
+    end,
   },
   {
     "b0o/schemastore.nvim",

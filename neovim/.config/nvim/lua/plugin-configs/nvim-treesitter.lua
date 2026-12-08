@@ -44,6 +44,7 @@ local ensure_installed = {
   "ini",
   "java",
   "javascript",
+  "jq",
   "jsdoc",
   "json",
   "jsonnet",
