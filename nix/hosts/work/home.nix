@@ -88,6 +88,7 @@ in
       syft
       myPkgs.sbomqs
       myPkgs.sbom-tools
+      myPkgs.sbomasm
       oras
       azure-storage-azcopy
       # azure-storage-azcopy
