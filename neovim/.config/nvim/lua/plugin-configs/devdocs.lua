@@ -10,5 +10,6 @@ require("devdocs").setup({
     "nushell",
     "nix",
     "openjdk~21",
+    "zig",
   }
 })
