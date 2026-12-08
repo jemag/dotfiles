@@ -758,6 +758,24 @@ require("lazy").setup({
 
       require("barbecue").setup({
         show_modified = true,
+        -- Attach navic ourselves so we can skip otter-ls: it only knows the embedded
+        -- code blocks, and its raft is torn down on :bdelete while navic keeps the
+        -- client in its BufEnter closure -> otter/lsp/init.lua indexes a nil raft.
+        attach_navic = false,
+      })
+
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("user.navic_attacher", { clear = true }),
+        callback = function(args)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if
+            client
+            and not vim.startswith(client.name, "otter-ls")
+            and client:supports_method("textDocument/documentSymbol")
+          then
+            require("nvim-navic").attach(client, args.buf)
+          end
+        end,
       })
     end,
     dependencies = {
