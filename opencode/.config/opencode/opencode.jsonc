@@ -223,17 +223,6 @@
         },
         "timeout": { "catalog": 60000, "execution": 60000 }
       },
-      "whisker": {
-        "type": "local",
-        "command": [
-          "mcp-whisker-go",
-          "server"
-        ],
-        "environment": {
-          "KUBECONFIG": "/home/jemag/.kube/config"
-        },
-        "disabled": true
-      },
       "aks": {
         "type": "local",
         "command": [
