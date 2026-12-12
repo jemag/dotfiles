@@ -40,5 +40,16 @@ require("render-markdown").setup({
       end,
     },
   },
+  overrides = {
+    buftype = {
+      -- LSP hover / signature floats: nvim sizes the window with code-fence lines concealed;
+      -- un-hiding them (language label / thin border) pushes the last lines out of view.
+      nofile = {
+        render_modes = true, -- plugin default for nofile, kept explicit
+        sign = { enabled = false }, -- plugin default for nofile, kept explicit
+        code = { border = "hide", style = "normal" },
+      },
+    },
+  },
 })
 vim.keymap.set("n", "<localleader>tmV", require("render-markdown").toggle, { desc = "Toggle markdown render" })
