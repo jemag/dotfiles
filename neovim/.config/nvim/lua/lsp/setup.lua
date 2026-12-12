@@ -1,5 +1,9 @@
-local function define_signs()
+local function configure_diagnostics()
   vim.diagnostic.config({
+    virtual_text = false,
+    update_in_insert = false,
+    underline = true,
+    severity_sort = true,
     signs = {
       text = {
         [vim.diagnostic.severity.ERROR] = "",
@@ -8,27 +12,13 @@ local function define_signs()
         [vim.diagnostic.severity.HINT] = "!",
       },
     },
-  })
-end
-
-local function configure_diagnostics()
-  local config = {
-    -- disable virtual text
-    virtual_text = false,
-    -- show signs
-    update_in_insert = false,
-    underline = true,
-    severity_sort = true,
     float = {
       focusable = true,
       style = "minimal",
-      source = "always",
+      source = true,
       header = "",
-      -- prefix = "",
     },
-  }
-
-  vim.diagnostic.config(config)
+  })
 end
 
 -- https://github.com/jmbuhr/otter.nvim/issues/303 (draft fix: PR #304)
@@ -109,10 +99,6 @@ local function setup_default_lsp_config()
   end
 
   vim.lsp.config("*", {
-    flags = {
-      debounce_text_changes = 150,
-      allow_incremental_sync = true,
-    },
     capabilities = require("lsp.handlers").capabilities,
     on_init = on_init,
   })
@@ -133,17 +119,25 @@ local function setup_default_lsp_config()
 end
 
 local function enable_lsp_servers()
-  local lsp_servers = {
+  vim.lsp.enable({
     "angularls",
+    "ansiblels",
+    "azure_pipelines_ls",
     "bashls",
+    "bicep",
+    "clangd",
     "dockerls",
+    "emmylua_ls",
     "golangci_lint_ls",
-    "html",
+    "gopls",
     "helm_ls",
+    "html",
+    "jsonls",
+    "jsonnet_ls",
     "marksman",
     "nixd",
-    "nushell",
     "nu_lint",
+    "nushell",
     "rust_analyzer",
     "solargraph",
     "terraformls",
@@ -151,22 +145,9 @@ local function enable_lsp_servers()
     "tinymist",
     "ts_ls",
     "vimls",
-    "gopls",
-    "jsonls",
-    "tinymist",
-    "jsonnet_ls",
-    "emmylua_ls",
-    "clangd",
-    "bicep",
-    "ansiblels",
-    "zls",
-    "azure_pipelines_ls",
     -- "yamlls",
-  }
-
-  for _, server_name in ipairs(lsp_servers) do
-    vim.lsp.enable(server_name)
-  end
+    "zls",
+  })
 
   vim.keymap.set("n", "<leader>lH", function()
     local clients = vim.lsp.get_clients({ name = "harper_ls" })
@@ -184,7 +165,6 @@ local function enable_lsp_servers()
 end
 
 local function init()
-  define_signs()
   configure_diagnostics()
   setup_default_lsp_config()
   enable_lsp_servers()

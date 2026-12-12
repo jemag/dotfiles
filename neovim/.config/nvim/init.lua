@@ -12,7 +12,7 @@ if vim.env.PROF then
   })
 end
 vim.g.mapleader = " "
-vim.cmd([[ let maplocalleader = "\<bs>"]])
+vim.g.maplocalleader = vim.keycode("<bs>") -- not "\b": that is ^H, not the <BS> key code
 require("filetypes")
 require("json-yaml")
 -- To disable smart_splits multiplexer integration
@@ -64,48 +64,16 @@ end)
 
 require("settings")
 
--- function to do continuous horizontal scrolling
-vim.cmd([[
-function! HorizontalScrollMode( call_char )
-  if &wrap
-    return
-  endif
-
-  echohl Title
-  let typed_char = a:call_char
-  while index( [ 'h', 'l', 'H', 'L' ], typed_char ) != -1
-    execute 'normal! z'.typed_char
-    redraws
-    echo '-- Horizontal scrolling mode (h/l/H/L)'
-    let typed_char = nr2char(getchar())
-  endwhile
-  echohl None | echo '' | redraws
-endfunction
-]])
-vim.api.nvim_create_augroup("cmdwin_esc", { clear = true })
 vim.api.nvim_create_autocmd("CmdwinEnter", {
-  pattern = "*",
+  group = vim.api.nvim_create_augroup("cmdwin_maps", { clear = true }),
   callback = function()
     vim.keymap.set("n", "<esc>", "<c-c><c-c>", { buffer = true })
+    -- Restore native behaviour of keys remapped globally, which breaks them in the command-line window
+    for _, key in ipairs({ "<c-n>", "<c-p>", "<up>", "<down>", "<left>", "<right>", "<cr>" }) do
+      vim.keymap.set("n", key, key, { buffer = true })
+    end
   end,
-  group = "cmdwin_esc",
-  desc = "Use Esc to exit command-line window",
-})
--- Resetting these keymaps since their normal behaviour do not work in the command-line window
-vim.api.nvim_create_augroup("cmdwin_reset_maps", { clear = true })
-vim.api.nvim_create_autocmd("CmdwinEnter", {
-  pattern = "*",
-  callback = function()
-    vim.keymap.set("n", "<c-n>", "<c-n>", { buffer = true })
-    vim.keymap.set("n", "<c-p>", "<c-p>", { buffer = true })
-    vim.keymap.set("n", "<up>", "<up>", { buffer = true })
-    vim.keymap.set("n", "<down>", "<down>", { buffer = true })
-    vim.keymap.set("n", "<left>", "<left>", { buffer = true })
-    vim.keymap.set("n", "<right>", "<right>", { buffer = true })
-    vim.keymap.set("n", "<cr>", "<cr>", { buffer = true })
-  end,
-  group = "cmdwin_reset_maps",
-  desc = "Remove some keybinds for command-line window",
+  desc = "Command-line window: Esc exits, restore default keys",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -113,5 +81,3 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "help", "man" },
   command = "wincmd L",
 })
-
-vim.cmd("filetype indent plugin on")

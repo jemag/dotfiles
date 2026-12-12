@@ -1,61 +1,41 @@
 local utils = require("utils")
 local filter_windows = utils.filter_windows
 
-local toggle_diagnostic = function()
-  local buf_id = vim.api.nvim_get_current_buf()
-
-  if vim.diagnostic.is_enabled({ bufnr = buf_id }) then
-    vim.diagnostic.enable(false, { bufnr = buf_id })
-  else
-    vim.diagnostic.enable(true, { bufnr = buf_id })
-  end
+for _, key in ipairs({ "i", "a" }) do
+  vim.keymap.set("n", key, function()
+    return (vim.fn.getline(".") == "" and vim.bo.buftype ~= "terminal") and '"_cc' or key
+  end, { expr = true, desc = "Enter insert mode with proper indent" })
 end
-
-local toggle_tabline = function()
-  local current_tabline = vim.o.showtabline
-  if current_tabline == 0 then
-    vim.o.showtabline = 2
-  else
-    vim.o.showtabline = 0
-  end
-end
-
-vim.keymap.set("n", "i", function()
-  if #vim.fn.getline(".") == 0 and vim.bo.buftype ~= "terminal" then
-    return [["_cc]]
-  else
-    return "i"
-  end
-end, { expr = true, desc = "enter insert mode with proper indent" })
-
-vim.keymap.set("n", "a", function()
-  if #vim.fn.getline(".") == 0 and vim.bo.buftype ~= "terminal" then
-    return [["_cc]]
-  else
-    return "a"
-  end
-end, { expr = true, desc = "enter insert mode with proper indent" })
 
 vim.keymap.set("n", "vil", "^vg_", { desc = "Visual inner line" })
 
 vim.keymap.set("n", "<leader>x", "<cmd>.lua<CR>", { desc = "Execute the current line" })
 vim.keymap.set("n", "<leader><leader>x", "<cmd>source %<CR>", { desc = "Execute the current file" })
 
--- More convenient horizontal scrolling
-vim.keymap.set("n", "zh", "<cmd>call HorizontalScrollMode('h')<cr>", { noremap = true, silent = true, desc = "Left scroll" })
-vim.keymap.set("n", "zl", "<cmd>call HorizontalScrollMode('l')<cr>", { noremap = true, silent = true, desc = "Right scroll" })
-vim.keymap.set(
-  "n",
-  "zH",
-  "<cmd>call HorizontalScrollMode('H')<cr>",
-  { noremap = true, silent = true, desc = "Left half-screen scroll" }
-)
-vim.keymap.set(
-  "n",
-  "zL",
-  "<cmd>call HorizontalScrollMode('L')<cr>",
-  { noremap = true, silent = true, desc = "Right half-screen scroll" }
-)
+-- Continuous horizontal scrolling: keep pressing h/l/H/L after the first z<key>
+local function horizontal_scroll_mode(c)
+  if vim.wo.wrap then
+    return
+  end
+  while vim.tbl_contains({ "h", "l", "H", "L" }, c) do
+    vim.cmd("normal! z" .. c)
+    vim.cmd.redraw()
+    vim.api.nvim_echo({ { "-- Horizontal scrolling mode (h/l/H/L)", "Title" } }, false, {})
+    c = vim.fn.getcharstr()
+  end
+  vim.api.nvim_echo({ { "" } }, false, {})
+  vim.cmd.redraw()
+end
+for key, desc in pairs({
+  h = "Left scroll",
+  l = "Right scroll",
+  H = "Left half-screen scroll",
+  L = "Right half-screen scroll",
+}) do
+  vim.keymap.set("n", "z" .. key, function()
+    horizontal_scroll_mode(key)
+  end, { desc = desc })
+end
 vim.keymap.set({ "n", "x" }, "<cr>", "<nop>", { desc = "disable <cr> in normal and visual mode" })
 -- centering cursor
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll half down with cursor centered" })
@@ -82,38 +62,38 @@ vim.keymap.set("n", "gm", function()
   else
     vim.api.nvim_feedkeys(vim.v.count * 10 .. "gM", "n", false)
   end
-end, { noremap = true, silent = true, desc = "Go to % of current line" })
-vim.keymap.set("n", "R", '"_d', { noremap = true, silent = true, desc = "Delete without register" })
-vim.keymap.set("n", "<esc>", "<cmd>noh<cr><esc>", { noremap = true, silent = true, desc = "Remove highlight or escape" })
-vim.keymap.set("i", "jk", "<esc>", { noremap = true, silent = true, desc = "Escape" })
+end, { silent = true, desc = "Go to % of current line" })
+vim.keymap.set("n", "R", '"_d', { silent = true, desc = "Delete without register" })
+vim.keymap.set("n", "<esc>", "<cmd>noh<cr><esc>", { silent = true, desc = "Remove highlight or escape" })
+vim.keymap.set("i", "jk", "<esc>", { silent = true, desc = "Escape" })
 
 vim.keymap.set("n", "<c-i>", "<c-i>")
 
 -- frees up <c-a> and <c-x> for other uses
-vim.keymap.set({ "n" }, "+", "<C-a>", { desc = "Increment", noremap = true })
-vim.keymap.set({ "n" }, "-", "<C-x>", { desc = "Decrement", noremap = true })
-vim.keymap.set({ "x" }, "+", "<C-a>gv", { desc = "Increment", noremap = true })
-vim.keymap.set({ "x" }, "-", "<C-x>gv", { desc = "Decrement", noremap = true })
+vim.keymap.set({ "n" }, "+", "<C-a>", { desc = "Increment" })
+vim.keymap.set({ "n" }, "-", "<C-x>", { desc = "Decrement" })
+vim.keymap.set({ "x" }, "+", "<C-a>gv", { desc = "Increment" })
+vim.keymap.set({ "x" }, "-", "<C-x>gv", { desc = "Decrement" })
 
-vim.keymap.set("n", "<Right>", "<cmd>lopen<cr>", { noremap = true, silent = true, desc = "Opoen location list" })
-vim.keymap.set("n", "<Left>", "<cmd>lclose<cr>", { noremap = true, silent = true, desc = "Close location list" })
-vim.keymap.set("n", "<Up>", "<cmd>copen<cr>", { noremap = true, silent = true, desc = "Open quickfix" })
-vim.keymap.set("n", "<Down>", "<cmd>cclose<cr>", { noremap = true, silent = true, desc = "Close quickfix" })
+vim.keymap.set("n", "<Right>", "<cmd>lopen<cr>", { silent = true, desc = "Opoen location list" })
+vim.keymap.set("n", "<Left>", "<cmd>lclose<cr>", { silent = true, desc = "Close location list" })
+vim.keymap.set("n", "<Up>", "<cmd>copen<cr>", { silent = true, desc = "Open quickfix" })
+vim.keymap.set("n", "<Down>", "<cmd>cclose<cr>", { silent = true, desc = "Close quickfix" })
 
-vim.keymap.set("i", "<C-u>", "<C-g>u<C-u>", { noremap = true, silent = true, desc = "Delete before cursor" })
-vim.keymap.set({ "n", "x" }, "j", [[v:count == 0 ? 'gj' : 'j']], { noremap = true, expr = true, silent = true, desc = "Visual j" })
-vim.keymap.set({ "n", "x" }, "k", [[v:count == 0 ? 'gk' : 'k']], { noremap = true, expr = true, silent = true, desc = "Visual k" })
-vim.keymap.set({ "n", "x" }, "gj", "j", { noremap = true, silent = true, desc = "Normal j" })
-vim.keymap.set({ "n", "x" }, "gk", "k", { noremap = true, silent = true, desc = "Normal k" })
+vim.keymap.set("i", "<C-u>", "<C-g>u<C-u>", { silent = true, desc = "Delete before cursor" })
+vim.keymap.set({ "n", "x" }, "j", [[v:count == 0 ? 'gj' : 'j']], { expr = true, silent = true, desc = "Visual j" })
+vim.keymap.set({ "n", "x" }, "k", [[v:count == 0 ? 'gk' : 'k']], { expr = true, silent = true, desc = "Visual k" })
+vim.keymap.set({ "n", "x" }, "gj", "j", { silent = true, desc = "Normal j" })
+vim.keymap.set({ "n", "x" }, "gk", "k", { silent = true, desc = "Normal k" })
 
 vim.keymap.set("n", "J", "mzJ`z", { desc = "Keep cursor in the same position while joining lines" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Shift selection down" })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Shift selection up" })
 
-vim.keymap.set("x", "<", "<gv", { noremap = true, silent = true, desc = "Indent and keep selection" })
-vim.keymap.set("x", ">", ">gv", { noremap = true, silent = true, desc = "Indent and keep selection" })
+vim.keymap.set("x", "<", "<gv", { silent = true, desc = "Indent and keep selection" })
+vim.keymap.set("x", ">", ">gv", { silent = true, desc = "Indent and keep selection" })
 
-vim.keymap.set("n", "<c-g>", "1<c-g>", { noremap = true, silent = true, desc = "Full path to current buffer" })
+vim.keymap.set("n", "<c-g>", "1<c-g>", { silent = true, desc = "Full path to current buffer" })
 
 -- refactoring keybinds
 vim.keymap.set("n", "<leader>rc", "<cmd>let @/='\\<'.expand('<cword>').'\\>'<cr>cgn", { desc = "Cgn current word" })
@@ -140,45 +120,43 @@ vim.keymap.set(
   "n",
   "<cr>o",
   '<cmd>call append(line("."),   repeat([""], v:count1))<CR>',
-  { noremap = true, silent = true, desc = "Append line underneath" }
+  { silent = true, desc = "Append line underneath" }
 )
 vim.keymap.set(
   "n",
   "<cr>O",
   '<cmd>call append(line(".")-1, repeat([""], v:count1))<CR>',
-  { noremap = true, silent = true, desc = "Append line above" }
+  { silent = true, desc = "Append line above" }
 )
 
-vim.keymap.set("n", "<localleader>tM", "<cmd>messages<cr>", { noremap = true, silent = true, desc = "Messages" })
+vim.keymap.set("n", "<localleader>tM", "<cmd>messages<cr>", { silent = true, desc = "Messages" })
 
-vim.keymap.set("n", "Y", "y$", { noremap = true, silent = true, desc = "Yank till end of line" })
+vim.keymap.set("i", "<c-w>", "<c-s-w>")
 
-vim.keymap.set("i", "<c-w>", "<c-s-w>", { noremap = true })
+vim.keymap.set("c", "<esc>", "<c-c>", { desc = "Esc as ctrl-c in command mode" })
 
-vim.keymap.set("c", "<esc>", "<c-c>", { noremap = true, desc = "Esc as ctrl-c in command mode" })
+vim.keymap.set("n", "<c-w>z", "<c-w>_<c-w>|", { desc = "Zoom current window" })
+vim.keymap.set("t", "<c-x>", [[<C-\><C-n><esc><cr>]], { silent = true, desc = "Normal mode" })
 
-vim.keymap.set("n", "<c-w>z", "<c-w>_<c-w>|", { noremap = true, desc = "Zoom current window" })
-vim.keymap.set("t", "<c-x>", [[<C-\><C-n><esc><cr>]], { noremap = true, silent = true, desc = "Normal mode" })
+vim.keymap.set("x", "<cr>y", '"+y', { silent = true, desc = "Yank +reg" })
+vim.keymap.set("n", "<cr>Y", '"+yg_', { silent = true, desc = "Yank end of line +reg" })
+vim.keymap.set("n", "<cr>y", '"+y', { silent = true, desc = "Yank +reg" })
+vim.keymap.set("n", "<cr>yy", '"+yy', { silent = true, desc = "Yank whole line +reg" })
 
-vim.keymap.set("x", "<cr>y", '"+y', { noremap = true, silent = true, desc = "Yank +reg" })
-vim.keymap.set("n", "<cr>Y", '"+yg_', { noremap = true, silent = true, desc = "Yank end of line +reg" })
-vim.keymap.set("n", "<cr>y", '"+y', { noremap = true, silent = true, desc = "Yank +reg" })
-vim.keymap.set("n", "<cr>yy", '"+yy', { noremap = true, silent = true, desc = "Yank whole line +reg" })
+vim.keymap.set("x", "<cr>c", '"+c', { silent = true, desc = "Change +reg" })
+vim.keymap.set("n", "<cr>C", '"+cg_', { silent = true, desc = "Change end of line +reg" })
+vim.keymap.set("n", "<cr>c", '"+c', { silent = true, desc = "Change +reg" })
+vim.keymap.set("n", "<cr>cc", '"+cc', { silent = true, desc = "Change whole line +reg" })
 
-vim.keymap.set("x", "<cr>c", '"+c', { noremap = true, silent = true, desc = "Change +reg" })
-vim.keymap.set("n", "<cr>C", '"+cg_', { noremap = true, silent = true, desc = "Change end of line +reg" })
-vim.keymap.set("n", "<cr>c", '"+c', { noremap = true, silent = true, desc = "Change +reg" })
-vim.keymap.set("n", "<cr>cc", '"+cc', { noremap = true, silent = true, desc = "Change whole line +reg" })
+vim.keymap.set("x", "<cr>d", '"+d', { silent = true, desc = "Delete +reg" })
+vim.keymap.set("n", "<cr>D", '"+dg_', { silent = true, desc = "Delete end of line +reg" })
+vim.keymap.set("n", "<cr>d", '"+d', { silent = true, desc = "Delete +reg" })
+vim.keymap.set("n", "<cr>dd", '"+dd', { silent = true, desc = "Delete whole line +reg" })
 
-vim.keymap.set("x", "<cr>d", '"+d', { noremap = true, silent = true, desc = "Delete +reg" })
-vim.keymap.set("n", "<cr>D", '"+dg_', { noremap = true, silent = true, desc = "Delete end of line +reg" })
-vim.keymap.set("n", "<cr>d", '"+d', { noremap = true, silent = true, desc = "Delete +reg" })
-vim.keymap.set("n", "<cr>dd", '"+dd', { noremap = true, silent = true, desc = "Delete whole line +reg" })
-
-vim.keymap.set("n", "<cr>p", '"+p', { noremap = true, silent = true, desc = "Paste after +reg" })
-vim.keymap.set("n", "<cr>P", '"+P', { noremap = true, silent = true, desc = "Paste before +reg" })
-vim.keymap.set("x", "<cr>p", '"+p', { noremap = true, silent = true, desc = "Paste after +reg" })
-vim.keymap.set("x", "<cr>P", '"+P', { noremap = true, silent = true, desc = "Paste before +reg" })
+vim.keymap.set("n", "<cr>p", '"+p', { silent = true, desc = "Paste after +reg" })
+vim.keymap.set("n", "<cr>P", '"+P', { silent = true, desc = "Paste before +reg" })
+vim.keymap.set("x", "<cr>p", '"+p', { silent = true, desc = "Paste after +reg" })
+vim.keymap.set("x", "<cr>P", '"+P', { silent = true, desc = "Paste before +reg" })
 
 local function copy_path(modifier, label)
   local path = vim.fn.expand(modifier)
@@ -229,11 +207,14 @@ vim.keymap.set(
 vim.keymap.set("n", "\\c", "<Cmd>setlocal cursorline! cursorline?<CR>", { desc = "Toggle 'cursorline'" })
 vim.keymap.set("n", "\\C", "<Cmd>setlocal cursorcolumn! cursorcolumn?<CR>", { desc = "Toggle 'cursorcolumn'" })
 vim.keymap.set("n", "\\d", function()
-  print(toggle_diagnostic())
+  vim.diagnostic.enable(not vim.diagnostic.is_enabled({ bufnr = 0 }), { bufnr = 0 })
 end, { desc = "Toggle diagnostic" })
 vim.keymap.set("n", "\\t", function()
-  toggle_tabline()
+  vim.o.showtabline = vim.o.showtabline == 0 and 2 or 0
 end, { desc = "Toggle tabline" })
+vim.keymap.set("n", "\\I", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }))
+end, { desc = "Toggle inlay hints" })
 vim.keymap.set(
   "n",
   "\\h",

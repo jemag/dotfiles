@@ -109,23 +109,22 @@ vim.opt.wildignore = vim.opt.wildignore + "*.so,*~,*/.git/*,*/.svn/*,*/.DS_Store
 vim.opt.conceallevel = 2
 vim.opt.diffopt = { "filler", "internal", "closeoff", "hiddenoff", "algorithm:histogram", "linematch:60" }
 vim.opt.winborder = "rounded"
-local cursorlineAugroup = "CursorLineOnlyInActiveWindow"
-vim.api.nvim_create_augroup(cursorlineAugroup, { clear = true })
+local active_win = vim.api.nvim_create_augroup("ActiveWindowDecorations", { clear = true })
 vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
-  group = cursorlineAugroup,
-  pattern = "*",
+  group = active_win,
   callback = function()
     vim.opt_local.cursorline = true
+    vim.opt_local.colorcolumn = "120"
   end,
-  desc = "Show cursorline in active window",
+  desc = "Show cursorline/colorcolumn in active window",
 })
-vim.api.nvim_create_autocmd({ "WinLeave" }, {
-  group = cursorlineAugroup,
-  pattern = "*",
+vim.api.nvim_create_autocmd("WinLeave", {
+  group = active_win,
   callback = function()
     vim.opt_local.cursorline = false
+    vim.opt_local.colorcolumn = ""
   end,
-  desc = "Hide cursorline in inactive window",
+  desc = "Hide cursorline/colorcolumn in inactive window",
 })
 
 vim.opt.cpoptions = vim.opt.cpoptions
@@ -133,19 +132,19 @@ vim.opt.cpoptions = vim.opt.cpoptions
   - "A" -- Do not put :write file in alternate file
   + ">"
 
-vim.api.nvim_create_autocmd({ "FileType" }, {
-  pattern = "*",
+vim.api.nvim_create_autocmd("FileType", {
   callback = function()
-    vim.opt.formatoptions = vim.opt.formatoptions
-      - "a" -- Auto formatting is BAD.
-      - "t" -- Don't auto format my code. I got linters for that.
-      - "o" -- O and o, don't continue comments
-      - "2" -- I'm not in gradeschool anymore
-      + "c" -- In general, I like it when comments respect textwidth
-      + "q" -- Allow formatting comments w/ gq
-      - "r" -- But do continue when pressing enter.
-      + "n" -- Indent past the formatlistpat, not underneath it.
-      + "j" -- Auto-remove comments if possible.
+    -- Flaglist options need one flag per operation: remove("ato2r") would only match that exact substring
+    vim.opt_local.formatoptions = vim.opt_local.formatoptions
+      - "a" -- no auto-formatting of paragraphs
+      - "t" -- no auto-wrap of text
+      - "o" -- no comment leader on o/O
+      - "r" -- no comment leader on <cr>
+      - "2" -- no second-line paragraph indent
+      + "c" -- wrap comments at textwidth
+      + "q" -- allow gq on comments
+      + "n" -- recognise numbered lists
+      + "j" -- remove comment leader when joining
   end,
   desc = "Set format options for all filetypes",
 })
@@ -187,25 +186,6 @@ vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
     vim.cmd("startinsert")
   end,
   desc = "Auto-enter insert mode when entering a terminal buffer",
-})
-
-local colorcolumnAugroup = "CursorColumnOnlyInActiveWindow"
-vim.api.nvim_create_augroup(colorcolumnAugroup, { clear = true })
-vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
-  group = colorcolumnAugroup,
-  pattern = "*",
-  callback = function()
-    vim.opt_local.colorcolumn = "120"
-  end,
-  desc = "Show colorcolumn in active window",
-})
-vim.api.nvim_create_autocmd({ "WinLeave" }, {
-  group = colorcolumnAugroup,
-  pattern = "*",
-  callback = function()
-    vim.opt_local.colorcolumn = ""
-  end,
-  desc = "Hide colorcolumn in inactive window",
 })
 
 vim.api.nvim_create_user_command("Qa", "qa", {})
