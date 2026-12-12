@@ -110,8 +110,6 @@ end
 
 local function getCapabilities()
   local capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
-  --NOTE: Disabled dynamicRegistration for better performance, see: https://github.com/neovim/neovim/issues/23291
-  capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = false
   return capabilities
 end
 
