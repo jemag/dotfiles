@@ -340,7 +340,7 @@ require("lazy").setup({
   },
   {
     "HiPhish/rainbow-delimiters.nvim",
-    event = "VeryLazy",
+    lazy = false,
     config = function()
       require("plugin-configs.rainbow-delimiters")
     end,

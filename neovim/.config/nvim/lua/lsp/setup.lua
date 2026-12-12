@@ -113,6 +113,18 @@ local function setup_default_lsp_config()
       if client then
         fix_otter_request_result(client)
         require("lsp.handlers").on_attach(client, args.buf)
+        -- zls answers the first semanticTokens request before it has analysed imports
+        -- (everything comes back as `variable`, hiding treesitter's type/member colours)
+        -- and never sends a refresh request, so re-request once it has had time to settle.
+        if client.name == "zls" then
+          for _, delay in ipairs({ 500, 3000 }) do
+            vim.defer_fn(function()
+              if vim.api.nvim_buf_is_valid(args.buf) then
+                vim.lsp.semantic_tokens.force_refresh(args.buf)
+              end
+            end, delay)
+          end
+        end
       end
     end,
   })
