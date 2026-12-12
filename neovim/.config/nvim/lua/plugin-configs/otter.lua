@@ -33,6 +33,7 @@ end
 -- otter buffer (nushell + nu_lint), whichever publishes last wipes the other's (usually
 -- nushell's empty list erases nu_lint's). Same as otter/diagnostics.lua, except it mirrors
 -- every namespace of the otter buffer. Remove once fixed upstream.
+-- https://github.com/jmbuhr/otter.nvim/issues/202 (draft fix: PR #203)
 require("otter.diagnostics").setup = function(main_nr)
   local raft = keeper.rafts[main_nr]
   local nss = {}

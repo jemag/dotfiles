@@ -743,6 +743,7 @@ require("lazy").setup({
       -- nvim-navic builds the documentSymbol URI from the current buffer rather than
       -- the buffer being updated, which crashes nu-lsp. Run it in the target buffer.
       -- see issue: https://github.com/SmiteshP/nvim-navic/issues/174 for the navic side,
+      -- fix PR: https://github.com/SmiteshP/nvim-navic/pull/175
       -- awaiting fix to remove current workaround
       local navic_lib = require("nvim-navic.lib")
       local request_symbol = navic_lib.request_symbol
