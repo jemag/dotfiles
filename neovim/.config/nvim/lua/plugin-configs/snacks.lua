@@ -187,6 +187,9 @@ vim.api.nvim_create_autocmd({ "ColorScheme" }, {
 -- profile mappings
 -- nvim 0.12 compiled-in modules (vim.loader, vim.fs, ...) report chunk names like
 -- "vim/loader" without ".lua"; snacks' profiler then readfile()s a path that does not exist (E484).
+-- TEMP workaround: remove once fixed upstream.
+--   issue: https://github.com/folke/snacks.nvim/issues/2971
+--   fix PR: https://github.com/folke/snacks.nvim/pull/2983
 do
   local loc = require("snacks.profiler.loc")
   local function fix(file)
