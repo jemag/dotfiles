@@ -185,6 +185,37 @@ vim.api.nvim_create_autocmd({ "ColorScheme" }, {
 })
 
 -- profile mappings
+-- nvim 0.12 compiled-in modules (vim.loader, vim.fs, ...) report chunk names like
+-- "vim/loader" without ".lua"; snacks' profiler then readfile()s a path that does not exist (E484).
+do
+  local loc = require("snacks.profiler.loc")
+  local function fix(file)
+    if file:match("%.lua$") then
+      return file
+    end
+    for _, cand in ipairs({ file .. ".lua", file .. "/init.lua" }) do
+      if vim.uv.fs_stat(cand) then
+        return cand
+      end
+    end
+    return file
+  end
+  local ts_locs, _norm = loc.ts_locs, loc._norm
+  loc.ts_locs = function(file)
+    file = fix(file)
+    if not vim.uv.fs_stat(file) then
+      return {}
+    end
+    return ts_locs(file)
+  end
+  loc._norm = function(l)
+    if l.file:sub(1, 4) == "vim/" then
+      l.file = (loc.user_runtime or loc.vim_runtime) .. "/lua/" .. l.file
+    end
+    l.file = fix(l.file)
+    return _norm(l)
+  end
+end
 vim.keymap.set("n", "<localleader>tp", snacks.profiler.toggle, { desc = "Toggle profiler" })
 -- picker mappings
 vim.keymap.set("n", "<leader>s/", snacks.picker.lines, { desc = "Find in buffer" })
