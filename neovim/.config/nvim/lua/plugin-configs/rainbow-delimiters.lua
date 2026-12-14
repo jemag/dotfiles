@@ -17,5 +17,10 @@ vim.g.rainbow_delimiters = {
     "RainbowDelimiterViolet",
     "RainbowDelimiterCyan",
   },
-  -- blacklist = { "c", "cpp" },
+  -- opencode output is markdown with many injected code blocks that are re-highlighted on every
+  -- streamed chunk (global strategy refreshes the whole injected block per change).
+  -- Not `blacklist`: that matches treesitter languages, and opencode_output resolves to markdown.
+  condition = function(bufnr)
+    return vim.bo[bufnr].filetype ~= "opencode_output"
+  end,
 }
