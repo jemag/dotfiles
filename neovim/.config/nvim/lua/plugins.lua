@@ -622,6 +622,7 @@ require("lazy").setup({
   },
   {
     "emrearmagan/atlas.nvim",
+    branch = "dev",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
