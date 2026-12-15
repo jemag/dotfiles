@@ -74,8 +74,6 @@ in
             #titlebar-spacer,
             #titlebar-buttonbox-container { background-color: var(--chrome-secondary-background-color); }
             .titlebar-color { background-color: var(--toolbar-bgcolor); }
-            #main-window[inFullscreen="true"] #sidebar-box,
-            #main-window[inFullscreen="true"] #sidebar-box + splitter { visibility: collapse; }
             #sidebar-box #sidebar-header { display: none !important; }
           '';
         };
