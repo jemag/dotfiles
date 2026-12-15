@@ -764,6 +764,26 @@ require("lazy").setup({
         -- code blocks, and its raft is torn down on :bdelete while navic keeps the
         -- client in its BufEnter closure -> otter/lsp/init.lua indexes a nil raft.
         attach_navic = false,
+        -- barbecue registers BufModifiedSet when show_modified is on; 0.13 removed that event
+        -- and nvim_create_autocmd now rejects it, aborting setup(). Register the updater ourselves.
+        create_autocmd = false,
+      })
+
+      vim.api.nvim_create_autocmd({
+        -- barbecue's own updater events (barbecue/autocmd.lua create_updater)
+        "WinResized",
+        "BufWinEnter",
+        "CursorMoved",
+        "InsertLeave",
+        -- Stand-ins for BufModifiedSet so the [+] indicator follows the modified state.
+        -- OptionSet with pattern "modified" (suggested by news-0.13) doesn't fire on 0.13.0.
+        "TextChanged",
+        "BufWritePost",
+      }, {
+        group = vim.api.nvim_create_augroup("barbecue.updater", { clear = true }),
+        callback = function()
+          require("barbecue.ui").update()
+        end,
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {

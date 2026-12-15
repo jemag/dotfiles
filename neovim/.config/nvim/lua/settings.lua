@@ -2,14 +2,16 @@ require("vim._core.ui2").enable({
   enable = true,
   msg = {
     -- With cmdheight=0 there is no cmdline row to print into; use the floating
-    -- "msg" window (auto-hides after msg.msg.timeout ms). History: g< / :messages
-    target = "msg",
+    -- "msg" window (auto-hides after 'messagesopt' timeout:, default 4000 ms).
+    -- History: g< / :messages
     -- List output (:Inspect, :ls, :marks, :jumps, :registers, :hi …) opens in the
     -- pager instead: it stays until `q`, and can be searched and yanked. :Inspect in
     -- particular echoes with history=false, so it never reaches :messages.
-    targets = { list_cmd = "pager" },
+    targets = { default = "msg", list_cmd = "pager" },
   },
 })
+-- 0.13: <CR> right after a :command whose output was cut short opens it in the pager.
+vim.opt.messagesopt:append("pager:<CR>")
 vim.opt.termguicolors = true
 vim.opt.backup = false
 vim.opt.backupdir = "/home/jemag/.local/state/nvim/backup//,."
@@ -131,24 +133,26 @@ vim.api.nvim_create_autocmd("WinLeave", {
   desc = "Hide cursorline/colorcolumn in inactive window",
 })
 
-vim.opt.cpoptions = vim.opt.cpoptions
-  - "a" -- Do not put :read file in alternate file
-  - "A" -- Do not put :write file in alternate file
-  + ">"
+vim.opt.cpoptions:remove({ "a", "A" }) -- Do not put :read/:write file in alternate file
+vim.opt.cpoptions:append(">")
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
-    -- Flaglist options need one flag per operation: remove("ato2r") would only match that exact substring
-    vim.opt_local.formatoptions = vim.opt_local.formatoptions
-      - "a" -- no auto-formatting of paragraphs
-      - "t" -- no auto-wrap of text
-      - "o" -- no comment leader on o/O
-      - "r" -- no comment leader on <cr>
-      - "2" -- no second-line paragraph indent
-      + "c" -- wrap comments at textwidth
-      + "q" -- allow gq on comments
-      + "n" -- recognise numbered lists
-      + "j" -- remove comment leader when joining
+    -- Flaglist options need one flag per item: remove("ato2r") would only match that exact substring.
+    -- 0.13 dropped chained vim.opt infix ops (`a - "x" - "y"`), so use one table per operation.
+    vim.opt_local.formatoptions:remove({
+      "a", -- no auto-formatting of paragraphs
+      "t", -- no auto-wrap of text
+      "o", -- no comment leader on o/O
+      "r", -- no comment leader on <cr>
+      "2", -- no second-line paragraph indent
+    })
+    vim.opt_local.formatoptions:append({
+      "c", -- wrap comments at textwidth
+      "q", -- allow gq on comments
+      "n", -- recognise numbered lists
+      "j", -- remove comment leader when joining
+    })
   end,
   desc = "Set format options for all filetypes",
 })
