@@ -85,6 +85,7 @@ local ensure_installed = {
   "svelte",
   "swift",
   "teal",
+  "terraform",
   "todotxt",
   "toml",
   "tmux",
