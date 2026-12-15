@@ -3,7 +3,11 @@ require("vim._core.ui2").enable({
   msg = {
     -- With cmdheight=0 there is no cmdline row to print into; use the floating
     -- "msg" window (auto-hides after msg.msg.timeout ms). History: g< / :messages
-    targets = "msg",
+    target = "msg",
+    -- List output (:Inspect, :ls, :marks, :jumps, :registers, :hi …) opens in the
+    -- pager instead: it stays until `q`, and can be searched and yanked. :Inspect in
+    -- particular echoes with history=false, so it never reaches :messages.
+    targets = { list_cmd = "pager" },
   },
 })
 vim.opt.termguicolors = true
