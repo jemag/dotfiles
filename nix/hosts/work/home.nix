@@ -212,6 +212,47 @@ in
   # an out-of-store symlink rather than HM-managed.
   services.ssh-agent.enable = true;
 
+  # Replaces the units `git maintenance start` writes into ~/.config/systemd/user:
+  # git hard-codes its own store path there, which breaks once that git is GC'd.
+  # Repos still come from maintenance.repo in dotfiles/git/.config/git/config.
+  # Use `git maintenance register` for new repos, never `git maintenance start`,
+  # which rewrites these units as plain files and blocks the next switch.
+  systemd.user.services."git-maintenance@" = {
+    Unit.Description = "Optimize Git repositories data";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.git}/bin/git -c credential.interactive=false -c core.askPass=true for-each-repo --keep-going --config=maintenance.repo maintenance run --schedule=%i";
+      LockPersonality = true;
+      MemoryDenyWriteExecute = true;
+      NoNewPrivileges = true;
+      RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_VSOCK";
+      RestrictNamespaces = true;
+      RestrictRealtime = true;
+      RestrictSUIDSGID = true;
+      SystemCallArchitectures = "native";
+      SystemCallFilter = "@system-service";
+    };
+  };
+
+  systemd.user.timers =
+    lib.mapAttrs'
+      (schedule: onCalendar: {
+        name = "git-maintenance@${schedule}";
+        value = {
+          Unit.Description = "Optimize Git repositories data";
+          Timer = {
+            OnCalendar = onCalendar;
+            Persistent = true;
+          };
+          Install.WantedBy = [ "timers.target" ];
+        };
+      })
+      {
+        hourly = "*-*-* 1..23:55:00";
+        daily = "Tue..Sun *-*-* 0:55:00";
+        weekly = "Mon 0:55:00";
+      };
+
   programs = {
     # Let Home Manager install and manage itself.
     home-manager = {
