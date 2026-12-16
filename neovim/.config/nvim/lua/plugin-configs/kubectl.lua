@@ -36,7 +36,11 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
     local k = vim.keymap.set
     local opts = { buffer = ev.buf }
-    vim.wo.relativenumber = true
+    -- Content-sized popups (g? hints) compute width from text only; a number
+    -- column would eat into it and clip the right edge.
+    if ev.match ~= "k8s_hints" then
+      vim.wo.relativenumber = true
+    end
     -- Global
     -- k("n", "<localleader>th", "<Plug>(kubectl.toggle_headers) | <Plug>(kubectl.refresh)", opts) -- Toggle headers
     k("n", "<localleader>th", "<Plug>(kubectl.toggle_headers)", opts) -- Toggle headers
