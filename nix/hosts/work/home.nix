@@ -3,7 +3,6 @@
   config,
   pkgs,
   llm-agents,
-  pkgs-c06b4ae3,
   pkgs-stable,
   ...
 }:
@@ -11,11 +10,14 @@
 let
   myPkgs = import ../../pkgs { inherit pkgs; };
 
-  azureCli = pkgs-c06b4ae3.azure-cli.withExtensions [
-    pkgs-c06b4ae3.azure-cli.extensions.azure-devops
-    pkgs-c06b4ae3.azure-cli.extensions.fzf
-    pkgs-c06b4ae3.azure-cli.extensions.resource-graph
-  ];
+  azureCli = pkgs.azure-cli.withExtensions (
+    with pkgs.azure-cli.extensions;
+    [
+      azure-devops
+      fzf
+      resource-graph
+    ]
+  );
 
   # The few Windows programs used from WSL, linked into one directory so the
   # Windows PATH can stay off (appendWindowsPath = false / interop.includePath =

@@ -17,10 +17,6 @@
       url = "github:nixos/nixpkgs/release-25.11";
     };
 
-    nixpkgs-c06b4ae3 = {
-      url = "github:nixos/nixpkgs/c06b4ae3d6599a672a6210b7021d699c351eebda";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,7 +53,6 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-c06b4ae3,
       nixpkgs-stable,
       home-manager,
       ...
@@ -69,7 +64,6 @@
         inherit system;
         overlays = import ./overlays.nix ++ [ inputs.zig-overlay.overlays.default ];
       };
-      pkgs-c06b4ae3 = import nixpkgs-c06b4ae3 { inherit system; };
       pkgs-stable = import nixpkgs-stable { inherit system; };
       zlsPkg = inputs.zls.packages.${system}.zls;
     in
@@ -120,7 +114,7 @@
           inherit pkgs;
           extraSpecialArgs = {
             inherit (inputs) llm-agents;
-            inherit pkgs-c06b4ae3 pkgs-stable zlsPkg;
+            inherit pkgs-stable zlsPkg;
           };
           modules = [ ./hosts/work/home.nix ];
         };
@@ -130,7 +124,7 @@
           inherit pkgs;
           extraSpecialArgs = {
             inherit (inputs) llm-agents;
-            inherit pkgs-c06b4ae3 pkgs-stable zlsPkg;
+            inherit pkgs-stable zlsPkg;
           };
           modules = [ ./hosts/work/home.nix ];
         };
