@@ -39,7 +39,6 @@ nu-lint doesn't check this; it is the user's convention.
     )
   }
   ```
-- Use early returns for the simple cases: `if ($duplicates | is-empty) { return $sbom }`.
 - When the input comes from the pipeline, write `$in` explicitly: `return ($in | uniq --repeated)`.
 - Exceptions: one-expression closures passed to `each`, `where`, `reduce`, `update`…
   (`{|c| $c.name }`), and functions returning `nothing`.
@@ -54,6 +53,13 @@ nu-lint doesn't check this; it is the user's convention.
     'rootfs' => { make-binaries-executable $path; trivy-sbom $type $path $out }
     _ => { trivy-sbom $type $path $out }
   }
+  ```
+- **Happy path with early returns.** By default, handle edge cases first with
+  `if … { return … }` (or `error make`) and keep the main logic unindented, rather than nesting
+  `if`/`else`. Use `if`/`else` when both branches are equally normal, e.g. choosing a value.
+  ```nu
+  if ($duplicates | is-empty) { return $sbom }
+  let pruned = …
   ```
 - **Treat every iteration the same.** Avoid special-casing the first iteration when the general
   path gives the same result.
