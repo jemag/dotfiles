@@ -930,20 +930,6 @@ require("lazy").setup({
     end,
   },
   {
-    "ravitemer/mcphub.nvim",
-    lazy = true,
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    build = "bundled_build.lua", -- Bundles `mcp-hub` binary along with the Neovim plugin
-    config = function()
-      require("plugin-configs.mcphub")
-    end,
-    keys = {
-      { "<localleader>tH", "<cmd>MCPHub<cr>", desc = "McpHub" },
-    },
-  },
-  {
     "andrewferrier/debugprint.nvim",
     event = "VeryLazy",
     config = function()
