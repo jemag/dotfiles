@@ -1,0 +1,12 @@
+# ~/.tmuxinator/config.yml
+
+name: ai
+
+windows:
+  - config:
+      layout: tiled
+      panes:
+        - cd ~/Projects/ai-workspace
+        - cd ~/Projects/ai-workspace
+        - cd ~/Projects/ai-workspace
+        - cd ~/Projects/ai-workspace
