@@ -330,6 +330,7 @@ in
           kind
           krew
           kube-linter
+          valgrind
           kubecolor
           kubeconform
           kubectl
