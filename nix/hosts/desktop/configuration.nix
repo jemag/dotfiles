@@ -82,6 +82,8 @@
 
   virtualisation.docker.enable = true;
 
+  services.gnome.gnome-keyring.enable = true;
+
   environment.systemPackages = with pkgs; [
     dnsmasq
     killall
@@ -92,6 +94,7 @@
     libnotify # notify-send; Noctalia is the notification server
     gnumake
     gcc
+    gnome-keyring
     autoconf
     automake
     libtool
