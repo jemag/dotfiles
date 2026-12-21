@@ -315,13 +315,6 @@ require("lazy").setup({
     keys = require("keybindings.lazy-keybinds").obsidian,
   },
   {
-    "jake-stewart/multicursor.nvim",
-    event = "VeryLazy",
-    config = function()
-      require("plugin-configs.multicursor")
-    end,
-  },
-  {
     "nvim-treesitter/nvim-treesitter",
     build = function()
       vim.cmd([[TSUpdate]])
