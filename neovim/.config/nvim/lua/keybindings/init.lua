@@ -64,7 +64,15 @@ vim.keymap.set("n", "gm", function()
   end
 end, { silent = true, desc = "Go to % of current line" })
 vim.keymap.set("n", "R", '"_d', { silent = true, desc = "Delete without register" })
-vim.keymap.set("n", "<esc>", "<cmd>noh<cr><esc>", { silent = true, desc = "Remove highlight or escape" })
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+vim.keymap.set("n", "<esc>", function()
+  if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+    -- Clearing the namespace also snapshots the cursors for gQ, like <C-l>.
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  end
+  vim.cmd("nohlsearch")
+  vim.api.nvim_feedkeys(vim.keycode("<esc>"), "n", false)
+end, { silent = true, desc = "Clear cursors/highlight or escape" })
 vim.keymap.set("i", "jk", "<esc>", { silent = true, desc = "Escape" })
 
 vim.keymap.set("n", "<c-i>", "<c-i>")
@@ -104,7 +112,24 @@ vim.keymap.set("x", "<leader>rs", '"sy:%s/<C-r>s//<Left>', { desc = "Replace wor
 vim.keymap.set({ "n", "x" }, "<localleader>yj", ":YamlToJson<cr>", { desc = "Convert YAML to JSON" })
 vim.keymap.set({ "n", "x" }, "<localleader>jy", ":JsonToYaml<cr>", { desc = "Convert JSON to YAML" })
 
-vim.keymap.set("x", "Q", ":norm @q<cr>", { desc = "apply macro 'q' over current visual selection" })
+-- Neovim 0.13: Q now toggles a multicursor. Replay the last recorded macro with <C-q>.
+vim.keymap.set("n", "<C-q>", function()
+  local reg = vim.fn.reg_recorded()
+  return reg == "" and "" or ("@" .. reg)
+end, { expr = true, desc = "Replay last recorded macro" })
+
+-- Apply the last recorded macro to every line of the visual selection.
+local function apply_macro_visual()
+  local reg = vim.fn.reg_recorded()
+  if reg == "" then
+    return
+  end
+  local first = math.min(vim.fn.line("v"), vim.fn.line("."))
+  local last = math.max(vim.fn.line("v"), vim.fn.line("."))
+  vim.cmd(("%d,%dnormal! @%s"):format(first, last, reg))
+end
+vim.keymap.set("x", "<C-q>", apply_macro_visual, { desc = "Apply last recorded macro over visual selection" })
+vim.keymap.set("x", "Q", apply_macro_visual, { desc = "Apply last recorded macro over visual selection" })
 
 vim.keymap.set({ "n", "x" }, ")", "]", { remap = true, desc = "Remap opening parenthesis to bracket" })
 vim.keymap.set({ "n", "x" }, "(", "[", { remap = true, desc = "Remap closing parenthesis to bracket" })
