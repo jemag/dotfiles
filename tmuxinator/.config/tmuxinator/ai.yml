@@ -3,7 +3,7 @@
 name: ai
 
 windows:
-  - config:
+  - ai:
       layout: tiled
       panes:
         - cd ~/Projects/ai-workspace
