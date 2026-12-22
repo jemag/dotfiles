@@ -129,7 +129,6 @@ local function apply_macro_visual()
   vim.cmd(("%d,%dnormal! @%s"):format(first, last, reg))
 end
 vim.keymap.set("x", "<C-q>", apply_macro_visual, { desc = "Apply last recorded macro over visual selection" })
-vim.keymap.set("x", "Q", apply_macro_visual, { desc = "Apply last recorded macro over visual selection" })
 
 vim.keymap.set({ "n", "x" }, ")", "]", { remap = true, desc = "Remap opening parenthesis to bracket" })
 vim.keymap.set({ "n", "x" }, "(", "[", { remap = true, desc = "Remap closing parenthesis to bracket" })
