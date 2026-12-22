@@ -1049,11 +1049,7 @@ require("lazy").setup({
     "fredrikaverpil/godoc.nvim",
     version = "*",
     dependencies = {
-      {
-        "nvim-treesitter/nvim-treesitter",
-        branch = "main",
-        build = ":TSUpdate godoc go", -- install/update parsers
-      },
+      { "nvim-treesitter/nvim-treesitter" },
       { "fredrikaverpil/tree-sitter-godoc" },
     },
     cmd = { "GoDoc" },

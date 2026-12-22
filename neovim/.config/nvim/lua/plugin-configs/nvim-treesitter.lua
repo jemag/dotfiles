@@ -88,7 +88,6 @@ local ensure_installed = {
   "terraform",
   "todotxt",
   "toml",
-  "tmux",
   "tsx",
   "typescript",
   "typst",
