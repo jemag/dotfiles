@@ -64,15 +64,17 @@ vim.keymap.set("n", "gm", function()
   end
 end, { silent = true, desc = "Go to % of current line" })
 vim.keymap.set("n", "R", '"_d', { silent = true, desc = "Delete without register" })
-local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
-vim.keymap.set("n", "<esc>", function()
-  if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
-    -- Clearing the namespace also snapshots the cursors for gQ, like <C-l>.
-    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-  end
-  vim.cmd("nohlsearch")
-  vim.api.nvim_feedkeys(vim.keycode("<esc>"), "n", false)
-end, { silent = true, desc = "Clear cursors/highlight or escape" })
+
+-- Stand-in for the default <C-l> (taken by smart-splits): clears search hl and multicursors,
+-- updates diffs, redraws. Copied from CTRL-L-default in vim/_core/defaults.lua. gQ restores cursors.
+local clear_mc = [[call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)]]
+vim.keymap.set(
+  "n",
+  "<C-x>",
+  "<Cmd>nohlsearch<Bar>diffupdate<Bar>" .. clear_mc .. "<Bar>normal! <C-L><CR>",
+  { desc = "Clear hl/multicursors, redraw" }
+)
+vim.keymap.set("x", "<C-x>", "<Cmd>" .. clear_mc .. "<CR><Esc>", { desc = "Clear multicursors, leave Visual" })
 vim.keymap.set("i", "jk", "<esc>", { silent = true, desc = "Escape" })
 
 vim.keymap.set("n", "<c-i>", "<c-i>")

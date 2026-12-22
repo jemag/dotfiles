@@ -6,7 +6,6 @@ require("scrollview").setup({
   base = "right",
   signs_on_startup = {
     "conflicts",
-    "cursor",
     "diagnostics",
     "marks",
     "search",

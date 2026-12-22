@@ -775,6 +775,10 @@ require("lazy").setup({
       }, {
         group = vim.api.nvim_create_augroup("barbecue.updater", { clear = true }),
         callback = function()
+          -- Updating the winbar mid-Visual hides the per-cursor multicursor selections.
+          if #vim.api.nvim_buf_get_extmarks(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1, { limit = 1 }) > 0 then
+            return
+          end
           require("barbecue.ui").update()
         end,
       })
