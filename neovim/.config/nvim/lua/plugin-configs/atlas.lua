@@ -61,6 +61,9 @@ if has_azure then
       { name = "Reviewing", key = "1", layout = "grouped", current_repo = true, scope = "assigned_to_me" },
       { name = "Created", key = "2", layout = "compact", current_repo = true, scope = "created_by_me" },
       { name = "All", key = "3", layout = "grouped", current_repo = true, scope = "all" },
+      -- No `repository` -> every repo in the project. Azure PR views always need a
+      -- project; `current_repo = false` alone has none and errors out.
+      { name = "AKS", key = "4", layout = "grouped", project = "AKS", scope = "all" },
     },
   }
 
