@@ -53,7 +53,7 @@ in
       ente-auth
       myPkgs.learn-harness
       myPkgs.tuios
-      ladybird
+      # ladybird
       mangohud
       qbittorrent
       protonup-qt

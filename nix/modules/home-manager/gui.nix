@@ -227,7 +227,6 @@ in
       (with pkgs; [
         bitwarden-desktop
         chromium
-        deluge
         feh
         flameshot
         gtk3
@@ -248,7 +247,6 @@ in
         spotify
         sxiv
         ticktick
-        redshift
         sioyek
         gammastep
         showmethekey
@@ -266,6 +264,7 @@ in
       ])
       ++ (with pkgs-stable; [
         arandr
+        deluge
       ]);
   };
 }
