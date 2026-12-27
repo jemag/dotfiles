@@ -50,6 +50,7 @@ in
       usbutils
       anki-bin
       herdr-desktop
+      ente-auth
       myPkgs.learn-harness
       myPkgs.tuios
       ladybird
