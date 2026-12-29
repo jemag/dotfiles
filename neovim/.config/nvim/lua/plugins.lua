@@ -584,7 +584,7 @@ require("lazy").setup({
     },
   },
   {
-    "dlyongemallo/diffview.nvim",
+    "dlyongemallo/diffview-plus.nvim",
     config = function()
       require("plugin-configs.diffview")
     end,
