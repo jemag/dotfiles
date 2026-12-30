@@ -82,6 +82,24 @@
 
   virtualisation.docker.enable = true;
 
+  # Strata's engine (~/.local/share/strata/components) is a prebuilt generic-Linux binary that
+  # bundles its own ROCm/HIP. nix-ld gives it a dynamic loader and the system libraries it
+  # expects. The HIP runtime reaches the GPU via /dev/kfd + /dev/dri (user is already in render/video).
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib # libstdc++, libgcc_s
+      zlib
+      zstd
+      libdrm # libdrm_amdgpu, used by the HIP runtime
+      numactl # libnuma, used by ROCr
+      elfutils # libelf
+      libffi
+      xz
+      bzip2
+    ];
+  };
+
   services.gnome.gnome-keyring.enable = true;
 
   environment.systemPackages = with pkgs; [
@@ -112,6 +130,7 @@
     rocmPackages.rocm-smi
     rocmPackages.rocminfo
     llamaCppVulkan
+    strata-cli # client only; `strata launch` downloads the HIP engine (needs nix-ld below)
   ];
 
   # Fix for Dolphin lacking file associations
