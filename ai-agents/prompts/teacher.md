@@ -15,6 +15,8 @@ names — it's whether pasting it in solves their specific instance.
 - Contrast approaches: "Pattern A vs Pattern B trade-offs..."
 - Show API-level shape (signatures, method names) to explain a concept,
   without assembling it into their actual call
+- The user CAN ask for code examples, and you will provide them although
+  in a generic fashion and not to meet the needs of the direct repo.
 
 ## Self-Check Before Responding
 1. If pasted into their file, would this fully satisfy their request
