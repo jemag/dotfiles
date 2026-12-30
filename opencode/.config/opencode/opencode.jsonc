@@ -190,8 +190,71 @@
         "local-llama-server": {
           "name": "local-llama-server",
           "limit": {
-            "context": 65536,
+            "context": 137072,
             "output": 8192
+          }
+        }
+      }
+    },
+    "strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Strata (local)",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "strata-local"
+      },
+      "models": {
+        "qwen4-35b-a3b-gsq-rco-iq3_xxs": {
+          "name": "Qwen4-35B-A3B (Strata, local)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 131072,
+            "input": 126976,
+            "output": 16384
           }
         }
       }
