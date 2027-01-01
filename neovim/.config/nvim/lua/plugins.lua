@@ -368,7 +368,7 @@ require("lazy").setup({
       "olimorris/neotest-phpunit",
       "nvim-neotest/neotest-python",
       "rouge8/neotest-rust",
-      "lawrence-laz/neotest-zig",
+      "gaarutyunov/neotest-zig",
     },
   },
   {
