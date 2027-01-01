@@ -36,6 +36,17 @@ neotest_java.root = function(dir)
   return nil
 end
 
+-- neotest-zig only skips `zig-cache` and `zig-out`. Also skip the dotted cache dir and
+-- vendored packages, whose tests are not part of this project's `zig build test`.
+local neotest_zig = require("neotest-zig")
+local zig_filter_dir = neotest_zig.filter_dir
+neotest_zig.filter_dir = function(name, rel_path, root)
+  if name == ".zig-cache" or name == "zig-pkg" then
+    return false
+  end
+  return zig_filter_dir(name, rel_path, root)
+end
+
 require("neotest").setup({
   adapters = {
     require("neotest-dart"),
@@ -71,10 +82,14 @@ require("neotest").setup({
     }),
     neotest_java,
     require("neotest-jest"),
-    require("neotest-phpunit"),
+    -- The default root_files include `.gitignore`, which activates phpunit in almost
+    -- every repo and lets it take over directory runs (see neotest-java above).
+    require("neotest-phpunit")({
+      root_files = { "composer.json", "phpunit.xml", "phpunit.xml.dist" },
+    }),
     require("neotest-python"),
     require("neotest-rust"),
-    require("neotest-zig"),
+    neotest_zig,
   },
 })
 
