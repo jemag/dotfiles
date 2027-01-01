@@ -71,7 +71,7 @@
   "nui.nvim": { "branch": "main", "commit": "a2ef3bb6d871dc920af900fd653b8338f3339920" },
   "nvim-bqf": { "branch": "main", "commit": "fe83fafb9ed0d2144285aa2586a2674ec340aef9" },
   "nvim-dap": { "branch": "master", "commit": "844fb68fb8716fb85e68e133668f4f195ac7aa5f" },
-  "nvim-dap-ui": { "branch": "master", "commit": "cc9dd33aade7f20bae414d0cba163bc60d4d4b43" },
+  "nvim-dap-view": { "branch": "main", "commit": "9006e21a7a7fe6e9d9f2543e714f49a829a729d1" },
   "nvim-dap-virtual-text": { "branch": "master", "commit": "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6" },
   "nvim-jdtls": { "branch": "master", "commit": "6e9d953f0b82bccdb834cfde0e893f3119c22592" },
   "nvim-jsonnet": { "branch": "local-setup", "commit": "115496a84e0ee09dfef5205bc1fb2c3baeff66d3" },

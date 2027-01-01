@@ -44,7 +44,7 @@ end
 -- Assigned outright rather than appended, so re-sourcing this file cannot
 -- accumulate duplicates. Every path is absolute (`${file}` / `${fileDirname}`) and
 -- so is independent of Neovim's cwd. `outputMode = "remote"` routes the program's
--- stdout through DAP into the dap-ui `console` element instead of a hidden terminal.
+-- stdout through DAP into the REPL instead of a hidden terminal.
 dap.configurations.go = {
   {
     type = "go",

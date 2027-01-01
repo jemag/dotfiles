@@ -400,10 +400,11 @@ require("lazy").setup({
     "jbyuki/one-small-step-for-vimkind",
   },
   {
-    "rcarriga/nvim-dap-ui",
+    "igorlfs/nvim-dap-view",
+    version = "*",
     event = "VeryLazy",
     config = function()
-      require("plugin-configs.nvim-dap-ui")
+      require("plugin-configs.nvim-dap-view")
     end,
   },
   {
@@ -973,7 +974,7 @@ require("lazy").setup({
         -- See the configuration section for more details
         -- Load luvit types when the `vim.uv` word is found
         { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-        { plugins = { "nvim-dap-ui" }, types = true },
+        { plugins = { "nvim-dap-view" }, types = true },
         { path = "snacks.nvim", words = { "Snacks" } },
         { path = "lazy.nvim", words = { "LazyNvim" } },
       },
