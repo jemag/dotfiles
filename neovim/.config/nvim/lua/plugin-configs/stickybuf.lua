@@ -7,6 +7,12 @@ require("stickybuf").setup({
     local buftype = vim.bo[bufnr].buftype
     local filetype = vim.bo[bufnr].filetype
     local bufname = vim.api.nvim_buf_get_name(bufnr)
+    -- 'winfixbuf' means the owning plugin already guards this window and may swap its
+    -- buffers on purpose (e.g. nvim-dap-view's REPL and Scopes). Pinning it as well makes
+    -- stickybuf fight those swaps and fail with E1513.
+    if vim.wo.winfixbuf then
+      return nil
+    end
     if buftype == "help" or buftype == "quickfix" then
       return "buftype"
     elseif buftype == "prompt" then
