@@ -38,7 +38,8 @@ end
 
 -- neotest-zig only skips `zig-cache` and `zig-out`. Also skip the dotted cache dir and
 -- vendored packages, whose tests are not part of this project's `zig build test`.
-local neotest_zig = require("neotest-zig")
+-- It must be called: `dap.adapter` stays empty otherwise. `lldb` is defined in dap-zig.lua.
+local neotest_zig = require("neotest-zig")({ dap = { adapter = "lldb" } })
 local zig_filter_dir = neotest_zig.filter_dir
 neotest_zig.filter_dir = function(name, rel_path, root)
   if name == ".zig-cache" or name == "zig-pkg" then

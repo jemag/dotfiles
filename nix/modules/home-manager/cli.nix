@@ -347,6 +347,7 @@ in
           tanka
           kyverno
           lazygit
+          lldb # provides lldb-dap, the Zig debug adapter (nvim dap-zig.lua)
           lua5_1
           luarocks
           jwt-cli

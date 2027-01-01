@@ -46,3 +46,6 @@ vim.keymap.set("n", "<leader>dl", dap.run_last, { desc = "Run last debug configu
 
 -- Go adapter + configurations (formerly provided by leoluz/nvim-dap-go).
 require("plugin-configs.dap-go")
+
+-- Zig adapter + configurations (lldb-dap).
+require("plugin-configs.dap-zig")
