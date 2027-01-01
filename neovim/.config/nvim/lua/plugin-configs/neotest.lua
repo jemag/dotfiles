@@ -7,6 +7,35 @@ vim.diagnostic.config({
     end,
   },
 }, neotest_ns)
+-- neotest-java falls back to a bare `.git` as its project root, so it activates in
+-- every git repo. Directory runs (`<localleader>nrp`, `nrd`) go to whichever active
+-- adapter neotest finds first, so Java could take over e.g. a Zig project.
+-- Only accept roots that contain a Java build file.
+local neotest_java = require("neotest-java")({
+  ignore_wrapper = false,
+})
+local find_java_root = neotest_java.root
+neotest_java.root = function(dir)
+  local root = find_java_root(dir)
+  if not root then
+    return nil
+  end
+  for _, name in ipairs({
+    "pom.xml",
+    "settings.gradle",
+    "settings.gradle.kts",
+    "build.gradle",
+    "build.gradle.kts",
+    "mvnw",
+    "gradlew",
+  }) do
+    if vim.uv.fs_stat(vim.fs.joinpath(root, name)) then
+      return root
+    end
+  end
+  return nil
+end
+
 require("neotest").setup({
   adapters = {
     require("neotest-dart"),
@@ -40,9 +69,7 @@ require("neotest").setup({
         }
       end,
     }),
-    require("neotest-java")({
-      ignore_wrapper = false,
-    }),
+    neotest_java,
     require("neotest-jest"),
     require("neotest-phpunit"),
     require("neotest-python"),
