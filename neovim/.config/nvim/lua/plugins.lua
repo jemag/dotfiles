@@ -468,11 +468,10 @@ require("lazy").setup({
             RenderMarkdownCode = { bg = c.selection_inactive },
             RenderMarkdownCodeBorder = { bg = c.selection_bg },
             RenderMarkdownCodeInline = { fg = c.tag, bg = c.selection_inactive },
+            -- other
             ["@markup.heading"] = { fg = c.keyword, bold = true },
-            ["@markup.strong"] = { fg = c.keyword, bold = true },
             ["@markup.italic"] = { fg = c.keyword, italic = true },
             ["@markup.list"] = { fg = c.vcs_added },
-            ["@markup.raw"] = { fg = c.tag, bg = c.selection_inactive },
             ["@markup.quote"] = { fg = c.constant, italic = true },
           }
         end,
@@ -572,6 +571,7 @@ require("lazy").setup({
       "folke/snacks.nvim",
     },
   },
+  -- Someting else
   {
     "esmuellert/codediff.nvim",
     dependencies = { "MunifTanjim/nui.nvim" },
@@ -583,6 +583,13 @@ require("lazy").setup({
       { "<leader>gdv", "<cmd>CodeDiff<cr>", desc = "CodeDiff" },
       { "<leader>gdV", ":CodeDiff ", desc = "CodeDiff custom" },
     },
+  },
+  {
+    "CoreyKaylor/diffbandit.nvim",
+    -- Optional: fetch the ~250 KB prebuilt Rust core (pure Lua works without this)
+    build = ":DiffBandit native install",
+    cmd = { "DiffBandit", "DiffBanditLaunch" },
+    opts = {},
   },
   {
     "dlyongemallo/diffview-plus.nvim",
@@ -788,11 +795,7 @@ require("lazy").setup({
         group = vim.api.nvim_create_augroup("user.navic_attacher", { clear = true }),
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
-          if
-            client
-            and not vim.startswith(client.name, "otter-ls")
-            and client:supports_method("textDocument/documentSymbol")
-          then
+          if client and not vim.startswith(client.name, "otter-ls") and client:supports_method("textDocument/documentSymbol") then
             require("nvim-navic").attach(client, args.buf)
           end
         end,
