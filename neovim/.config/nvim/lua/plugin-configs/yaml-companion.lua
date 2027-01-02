@@ -10,6 +10,23 @@ local function print_schema_name()
   print(get_schema_name())
 end
 
+-- The built-in matcher compiles a vim.regex per resource kind per line (~2 s on an 8k-line file).
+-- Same exact-match check with a table lookup. Must run before setup(), which copies `match`.
+-- Remove once fixed upstream: https://github.com/mosheavni/yaml-companion.nvim/issues/29
+local kubernetes = require("yaml-companion.builtin.kubernetes")
+local kinds = {}
+for _, kind in ipairs(require("yaml-companion.builtin.kubernetes.resources")) do
+  kinds[kind] = true
+end
+kubernetes.match = function(bufnr)
+  for _, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)) do
+    local kind = line:match("^kind: (%a+)$")
+    if kind and kinds[kind] then
+      return kubernetes.handles()[1]
+    end
+  end
+end
+
 local cfg = require("yaml-companion").setup({
   cluster_crds = {
     enabled = true, -- Enable cluster CRD features
