@@ -1,3 +1,11 @@
+-- This plugin disables the query patterns that set `conceal_lines` (`patterns.markdown.directives`),
+-- but nvim still sees the flag and, looking for them, parses injections synchronously one row at a
+-- time while scrolling and typing. Works because lazy.nvim loads us (ft) before the highlighter starts.
+local query = vim.treesitter.query.get("markdown", "highlights")
+if query then
+  query.has_conceal_line = false
+end
+
 require("render-markdown").setup({
   debounce = 250,
   enabled = true,
