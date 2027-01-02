@@ -58,28 +58,28 @@ require("opencode").setup({
       -- ["<M-r>"] = { "cycle_variant", mode = { "n", "i" } }, -- Cycle through available model variants
       ["<C-h>"] = {
         function()
-          require("smart-splits").move_cursor_left()
+          require("window-nav").move("h")
           vim.cmd("stopinsert")
         end,
         mode = { "i" },
       }, -- Navigate to window on the left
       ["<C-j>"] = {
         function()
-          require("smart-splits").move_cursor_down()
+          require("window-nav").move("j")
           vim.cmd("stopinsert")
         end,
         mode = { "i" },
       }, -- Navigate to window below
       ["<C-k>"] = {
         function()
-          require("smart-splits").move_cursor_up()
+          require("window-nav").move("k")
           vim.cmd("stopinsert")
         end,
         mode = { "i" },
       }, -- Navigate to window above
       ["<C-l>"] = {
         function()
-          require("smart-splits").move_cursor_right()
+          require("window-nav").move("l")
           vim.cmd("stopinsert")
         end,
         mode = { "i" },

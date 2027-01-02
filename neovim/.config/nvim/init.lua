@@ -15,8 +15,6 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = vim.keycode("<bs>") -- not "\b": that is ^H, not the <BS> key code
 require("filetypes")
 require("json-yaml")
--- To disable smart_splits multiplexer integration
-vim.g.smart_splits_multiplexer_integration = false
 require("plugins")
 require("keybindings")
 require("globals")

@@ -65,7 +65,17 @@ vim.keymap.set("n", "gm", function()
 end, { silent = true, desc = "Go to % of current line" })
 vim.keymap.set("n", "R", '"_d', { silent = true, desc = "Delete without register" })
 
--- Stand-in for the default <C-l> (taken by smart-splits): clears search hl and multicursors,
+local window_nav = require("window-nav")
+for key, name in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+  vim.keymap.set({ "n", "t" }, "<C-" .. key .. ">", function()
+    window_nav.move(key)
+  end, { desc = name .. " pane" })
+  vim.keymap.set("n", "<C-" .. name .. ">", function()
+    window_nav.resize(key)
+  end, { desc = "Resize " .. name:lower() })
+end
+
+-- Stand-in for the default <C-l> (taken by window-nav): clears search hl and multicursors,
 -- updates diffs, redraws. Based on CTRL-L-default in vim/_core/defaults.lua. gQ restores cursors.
 -- Also clears sj.nvim's extmarks: :nohlsearch can't, and sj strands them if it errors mid-search.
 local clear_hl = "nohlsearch"

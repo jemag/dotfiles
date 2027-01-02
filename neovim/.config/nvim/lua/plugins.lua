@@ -124,12 +124,6 @@ require("lazy").setup({
     end,
   },
   {
-    "mrjones2014/smart-splits.nvim",
-    config = function()
-      require("plugin-configs.smart-splits")
-    end,
-  },
-  {
     "folke/noice.nvim",
     config = function()
       require("plugin-configs.noice")
